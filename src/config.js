@@ -66,14 +66,19 @@ export const config = {
 };
 
 export function validateConfig() {
-  const missing = [];
-  if (!config.telegramBotToken) missing.push("TELEGRAM_BOT_TOKEN");
+  const missing = getMissingConfig();
   if (!["gemini", "openai"].includes(config.aiProvider)) {
     throw new Error(`Unsupported AI_PROVIDER: ${config.aiProvider}. Use "gemini" or "openai".`);
   }
-  if (config.aiProvider === "gemini" && !config.geminiApiKey) missing.push("GEMINI_API_KEY");
-  if (config.aiProvider === "openai" && !config.openAiApiKey) missing.push("OPENAI_API_KEY");
   if (missing.length > 0) {
     throw new Error(`Missing required environment variables: ${missing.join(", ")}`);
   }
+}
+
+export function getMissingConfig() {
+  const missing = [];
+  if (!config.telegramBotToken) missing.push("TELEGRAM_BOT_TOKEN");
+  if (config.aiProvider === "gemini" && !config.geminiApiKey) missing.push("GEMINI_API_KEY");
+  if (config.aiProvider === "openai" && !config.openAiApiKey) missing.push("OPENAI_API_KEY");
+  return missing;
 }

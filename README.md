@@ -119,3 +119,13 @@ npm run set-webhook -- https://your-project.vercel.app
 ```
 
 After the webhook is set, do not run `npm start` for the same bot token. Local polling calls `deleteWebhook()` and will disconnect the Vercel webhook.
+
+Useful checks:
+
+```bash
+# Shows whether Vercel has required env vars and knowledge files.
+curl https://your-project.vercel.app/api/telegram
+
+# Shows Telegram's current webhook URL and any delivery error.
+npm run get-webhook
+```

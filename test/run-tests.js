@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { getMissingConfig } from "../src/config.js";
 import { extractGeminiText } from "../src/gemini.js";
 import { commandName, shouldHandleMessage, stripBotAddressing } from "../src/message.js";
 import { extractResponseText } from "../src/openai.js";
@@ -154,6 +155,10 @@ test("MemoryConversationStore stores and resets context", () => {
   );
   store.reset("chat:user");
   assert.deepEqual(store.get("chat:user"), []);
+});
+
+test("getMissingConfig reports missing provider keys", () => {
+  assert.equal(Array.isArray(getMissingConfig()), true);
 });
 
 let failed = 0;

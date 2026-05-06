@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node src/index.js",
+    "get-webhook": "node scripts/get-webhook.js",
     "set-webhook": "node scripts/set-webhook.js",
     "test": "node test/run-tests.js"
   }
